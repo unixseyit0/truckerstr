@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TruckersTR MP — ETS 2 & ATS Çok Oyunculu Platformu</title>
+  <meta name="description" content="TruckersTR MP: ETS 2 ve ATS canlı sunucu durumları, interaktif dünya haritası, konvoy sistemi ve masaüstü launcher." />
+  <meta name="theme-color" content="#0B1117" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TruckersTR MP" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%230B1117%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2236%22%20width%3D%22440%22%20height%3D%22440%22%20rx%3D%2276%22%20fill%3D%22%23121B24%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2218%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22136%22%20fill%3D%22none%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2218%22/%3E%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%2264%22%20ry%3D%22136%22%20fill%3D%22none%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2214%22/%3E%3Cline%20x1%3D%22120%22%20y1%3D%22256%22%20x2%3D%22392%22%20y2%3D%22256%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2214%22/%3E%3Ccircle%20cx%3D%22312%22%20cy%3D%22204%22%20r%3D%2222%22%20fill%3D%22%23F59E0B%22/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%230B1117%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2236%22%20width%3D%22440%22%20height%3D%22440%22%20rx%3D%2276%22%20fill%3D%22%23121B24%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2218%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22136%22%20fill%3D%22none%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2218%22/%3E%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%2264%22%20ry%3D%22136%22%20fill%3D%22none%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2214%22/%3E%3Cline%20x1%3D%22120%22%20y1%3D%22256%22%20x2%3D%22392%22%20y2%3D%22256%22%20stroke%3D%22%2314B8A6%22%20stroke-width%3D%2214%22/%3E%3Ccircle%20cx%3D%22312%22%20cy%3D%22204%22%20r%3D%2222%22%20fill%3D%22%23F59E0B%22/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #0B1117;
+      --surface: #121B24;
+      --surface-alt: #182330;
+      --border: #243447;
+      --border-strong: #324963;
+      --accent: #14B8A6;
+      --accent-hover: #0D9488;
+      --accent-soft: #102B30;
+      --blue: #38BDF8;
+      --amber: #F59E0B;
+      --amber-soft: #2B2212;
+      --green: #22C55E;
+      --green-soft: #102A1C;
+      --red: #EF4444;
+      --red-soft: #2E1418;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --muted: #8FA3B8;
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #0D141C;
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; letter-spacing: 0.6px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: var(--surface); color: var(--text); }
+    .nav-link.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--muted); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #051A18; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #1A1202; }
+    .btn-danger { background: var(--red-soft); border-color: var(--red); color: #FCA5A5; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-secondary); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-lg { padding: 12px 20px; font-size: 14px; }
+
+    /* Layout & Views */
+    .main-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 18px 92px;
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .card-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-teal { background: var(--accent-soft); color: var(--accent); border: 1px solid #1A5C57; }
+    .badge-green { background: var(--green-soft); color: #4ADE80; border: 1px solid #1E5C35; }
+    .badge-amber { background: var(--amber-soft); color: #FBBF24; border: 1px solid #6B4B12; }
+    .badge-red { background: var(--red-soft); color: #F87171; border: 1px solid #6B212A; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 12px 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 600px;
+    }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .hero-stats-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 3px; color: var(--text); }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+    .section-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* Progress Bar */
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .bar-fill.amber { background: var(--amber); }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .field-label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+
+    /* Live Map Workspace */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 14px;
+      align-items: start;
+    }
+    .map-canvas-box {
+      position: relative;
+      height: 540px;
+      background: #071018;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #liveMapCanvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #liveMapCanvas:active { cursor: grabbing; }
+
+    .map-toolbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .map-toolbar > * { pointer-events: auto; }
+    .seg-bar {
+      display: inline-flex;
+      gap: 3px;
+      background: rgba(11, 17, 23, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: #051A18; }
+
+    .map-zoom-stack {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .zoom-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 23, 0.94);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .map-status-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(11, 17, 23, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .driver-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .driver-row {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .driver-row.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Tables */
+    .table-box {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { background: #0E1620; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Accordion / Rules */
+    .rule-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .rule-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .rule-body {
+      display: none;
+      padding: 0 15px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .rule-item.open .rule-body { display: block; }
+
+    /* Code / Hash Box */
+    .mono-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 14, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0D141C;
+      border-top: 1px solid var(--border);
+      padding: 6px 4px;
+      justify-content: space-around;
+      z-index: 70;
+    }
+    .mobile-bar button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .mobile-bar button.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--accent);
+      color: #051A18;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .map-grid { grid-template-columns: 1fr; }
+      .map-canvas-box { height: 400px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 24px; }
+      .navbar-inner { padding: 0 12px; }
+      .main-wrap { padding: 14px 12px 84px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand" data-page="home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#14B8A6" stroke-width="1.8"/>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#14B8A6" stroke-width="1.4"/>
+            <line x1="3" y1="12" x2="21" y2="12" stroke="#14B8A6" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">TruckersTR MP</div>
+          <div class="brand-tag">ETS 2 &amp; ATS PLATFORM</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Ana Navigasyon">
+        <button type="button" class="nav-link active" data-page="home">Ana Sayfa</button>
+        <button type="button" class="nav-link" data-page="map">Canlı Harita</button>
+        <button type="button" class="nav-link" data-page="servers">Sunucular</button>
+        <button type="button" class="nav-link" data-page="convoys">Konvoylar</button>
+        <button type="button" class="nav-link" data-page="download">İndir</button>
+        <button type="button" class="nav-link" data-page="rules">Kurallar &amp; Destek</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnPwaInstall" data-action="install-pwa">Uygulamayı Kur</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSteamAuth" data-action="open-steam-modal">Steam Giriş</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== 1. ANA SAYFA (NORMAL SİTE) ==================== -->
+    <section id="page-home" class="page-view active">
+
+      <div class="hero">
+        <div>
+          <span class="badge badge-green"><span class="dot"></span> Tüm Sunucular Çevrimiçi · v1.2.0</span>
+          <h1>Türkiye'nin ETS 2 &amp; ATS Çok Oyunculu Lojistik Platformu</h1>
+          <p>
+            Düşük gecikmeli Türkiye ve Avrupa sunucularında konvoylara katıl, Steam kütüphaneni doğrula,
+            60 FPS canlı dünya haritasıyla tüm sürücüleri gerçek zamanlı takip et.
+          </p>
+          <div class="hero-btns">
+            <button type="button" class="btn btn-primary btn-lg" data-page="download">Launcher İndir (v1.2)</button>
+            <button type="button" class="btn btn-lg" data-page="map">Canlı Haritayı Aç</button>
+            <button type="button" class="btn btn-ghost btn-lg" data-action="open-steam-modal">Steam Doğrula</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">ANLIK PLATFORM TELEMETRİSİ</span>
+            <span class="badge badge-teal">Canlı Akış</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Aktif Sürücü</div>
+              <div class="kpi-val" id="heroOnlineTotal">14.820</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Açık Sunucu</div>
+              <div class="kpi-val">4 / 4</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Aktif Konvoy</div>
+              <div class="kpi-val" id="heroConvoyTotal">1.420 Tır</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Ortalama Ping</div>
+              <div class="kpi-val">32 ms</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary);padding-top:4px;border-top:1px solid var(--border);">
+            <span>Aktif Tur: <b id="heroTourLeg" style="color:var(--accent);">İstanbul → Londra</b></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-page="map">Haritada İzle →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Özellikleri -->
+      <div class="grid-4">
+        <div class="card">
+          <span class="badge badge-teal" style="margin-bottom:8px;">01 · Doğrulama</span>
+          <h3 class="card-title">Steam Kütüphane Onayı</h3>
+          <p class="card-desc">ETS 2 ve ATS sahiplik doğrulamasıyla güvenli, hilesiz sürüş ortamı.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-teal" style="margin-bottom:8px;">02 · Harita</span>
+          <h3 class="card-title">Canlı Harita &amp; 3D Küre</h3>
+          <p class="card-desc">6 kıta, 24 şehir, sürücü telemetrisi ve özel rota planlayıcı tek ekranda.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-teal" style="margin-bottom:8px;">03 · Topluluk</span>
+          <h3 class="card-title">Konvoy &amp; VTC Sistemi</h3>
+          <p class="card-desc">Sanal lojistik şirketleri için ortak rota oluşturma ve anlık katılım takibi.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-teal" style="margin-bottom:8px;">04 · Çoklu Cihaz</span>
+          <h3 class="card-title">Windows, Android &amp; PWA</h3>
+          <p class="card-desc">Masaüstü launcher ve telefona tek tıkla kurulabilen tam ekran web uygulaması.</p>
+        </div>
+      </div>
+
+      <!-- Öne Çıkan Sunucular -->
+      <div class="section-head">
+        <div>
+          <h2>Canlı Sunucu Durumu</h2>
+          <p>Anlık doluluk, ping ve hız sınırı bilgileri</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-page="servers">Tüm Sunucular →</button>
+      </div>
+      <div class="grid-2" id="homeServersGrid"></div>
+
+      <!-- Yaklaşan Konvoylar -->
+      <div class="section-head">
+        <div>
+          <h2>Öne Çıkan Topluluk Konvoyları</h2>
+          <p>Aktif seferlere katıl veya güzergahı canlı haritada aç</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-page="convoys">Tüm Konvoylar →</button>
+      </div>
+      <div class="grid-3" id="homeConvoysGrid"></div>
+
+      <footer class="footer">
+        <div><strong>TruckersTR MP</strong> · ETS 2 &amp; ATS Türkiye Çok Oyunculu Topluluk Platformu</div>
+        <div>Bağımsız topluluk projesidir · SCS Software ile resmi bağlantısı yoktur.</div>
+      </footer>
+    </section>
+
+    <!-- ==================== 2. CANLI HARİTA & 3D KÜRE ==================== -->
+    <section id="page-map" class="page-view">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Canlı Online Harita &amp; 3D Dünya Küresi</h2>
+          <p>Sürücüleri canlı takip et, 2D Harita ile 3D Küre arasında anında geçiş yap</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" data-action="open-route-modal">+ Özel Rota Ekle</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-page="home">← Ana Sayfa</button>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div>
+          <div class="map-canvas-box">
+            <canvas id="liveMapCanvas"></canvas>
+
+            <div class="map-toolbar">
+              <div class="seg-bar">
+                <button type="button" class="seg-btn active" data-action="map-view" data-val="2d">2D Harita</button>
+                <button type="button" class="seg-btn" data-action="map-view" data-val="3d">3D Küre</button>
+              </div>
+
+              <div class="seg-bar">
+                <button type="button" class="seg-btn active" data-action="map-region" data-val="world">Dünya</button>
+                <button type="button" class="seg-btn" data-action="map-region" data-val="ets2">ETS 2 (Avrupa/TR)</button>
+                <button type="button" class="seg-btn" data-action="map-region" data-val="ats">ATS (ABD)</button>
+              </div>
+
+              <div class="seg-bar">
+                <button type="button" class="seg-btn active" data-action="map-speed" data-val="1">1x</button>
+                <button type="button" class="seg-btn" data-action="map-speed" data-val="4">4x</button>
+                <button type="button" class="seg-btn" data-action="map-speed" data-val="12">12x</button>
+              </div>
+            </div>
+
+            <div class="map-status-pill">
+              <span>Etap: <b id="mapStageLabel" style="color:var(--accent);">İstanbul → Londra</b></span>
+              <span>İlerleme: <b id="mapPctLabel">%38</b></span>
+            </div>
+
+            <div class="map-zoom-stack">
+              <button type="button" class="zoom-btn" data-action="zoom-in" title="Yakınlaştır">+</button>
+              <button type="button" class="zoom-btn" data-action="zoom-out" title="Uzaklaştır">−</button>
+              <button type="button" class="zoom-btn" data-action="zoom-reset" title="Sıfırla">↺</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.5px;">AKTİF ROTA</div>
+                <div id="activeRouteChain" style="font-size:13px;font-weight:700;margin-top:2px;">
+                  İstanbul → Londra → New York → Los Angeles → Tokyo → Sidney → Dubai → İstanbul
+                </div>
+              </div>
+              <span class="badge badge-teal" id="activeRouteKm">42.150 km</span>
+            </div>
+            <div class="bar-track" style="margin-bottom:12px;">
+              <div class="bar-fill" id="mapRouteBar" style="width:38%;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnTourPlay" data-action="toggle-tour">⏸ Duraklat</button>
+              <button type="button" class="btn btn-sm" id="btnTourFollow" data-action="toggle-follow">◎ Kamerayı Kilitle</button>
+              <button type="button" class="btn btn-sm" data-action="cycle-route">↻ Rota Değiştir</button>
+            </div>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">Canlı Sürücü Arama</h3>
+            <input type="text" id="mapDriverSearch" class="input" placeholder="Sürücü, VTC veya şehir ara..." />
+            <div class="driver-scroll" id="mapDriverList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h3 class="card-title" id="selDriverName">[TR] Kaptan_TR</h3>
+                <p class="card-desc" id="selDriverTruck">Scania S730 · ID #1001</p>
+              </div>
+              <span class="badge badge-green" id="selDriverSpeed">92 km/s</span>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:10px;">
+              <div class="kpi-box" style="padding:9px;">
+                <div class="kpi-label">Güzergah</div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:2px;" id="selDriverLeg">İstanbul → Londra</div>
+              </div>
+              <div class="kpi-box" style="padding:9px;">
+                <div class="kpi-label">Yük / Ping</div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:2px;" id="selDriverCargo">Özel Kargo · 32 ms</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-action="focus-driver">Seçili Sürücüye Odaklan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SUNUCULAR ==================== -->
+    <section id="page-servers" class="page-view">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Sunucu Durumu ve Kapasite</h2>
+          <p>Gerçek zamanlı oyuncu sayısı, bekleme sırası ve kural bilgileri</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-page="map">Canlı Haritada İzle</button>
+      </div>
+
+      <div class="grid-2" id="fullServersGrid" style="margin-bottom:18px;"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Sunucudaki Aktif Sürücüler</h3>
+            <p class="card-desc">Bölgeye ve isme göre anlık telemetri listesi</p>
+          </div>
+          <input type="text" id="serverPlayerFilter" class="input" style="width:230px;" placeholder="Sürücü veya şehir ara..." />
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sürücü / VTC</th>
+                <th>Çekici</th>
+                <th>Güzergah</th>
+                <th>Hız / Ping</th>
+                <th>Harita</th>
+              </tr>
+            </thead>
+            <tbody id="serverPlayersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KONVOYLAR ==================== -->
+    <section id="page-convoys" class="page-view">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Topluluk Konvoyları</h2>
+          <p>Planlı seferlere kayıt ol veya kendi VTC konvoyunu duyur</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-convoy-modal">+ Yeni Konvoy Oluştur</button>
+      </div>
+      <div class="grid-3" id="fullConvoysGrid"></div>
+    </section>
+
+    <!-- ==================== 5. İNDİRME MERKEZİ ==================== -->
+    <section id="page-download" class="page-view">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>TruckersTR MP İndirme Merkezi</h2>
+          <p>Windows masaüstü istemcisi, Android uygulaması ve tek tıkla PWA kurulumu</p>
+        </div>
+        <span class="badge badge-teal" id="dlVerifyStatus">Steam Durumu: Doğrulanmadı</span>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;border-color:var(--accent);">
+        <div class="card-header" style="margin-bottom:0;align-items:center;">
+          <div>
+            <h3 class="card-title">Tek Tıkla Uygulama Kurulumu (PWA)</h3>
+            <p class="card-desc">Kurulum dosyası indirmeden doğrudan telefon ve bilgisayar ana ekranına tam ekran uygulama olarak ekle.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="install-pwa">Cihaza Uygulama Olarak Kur</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Windows Masaüstü Launcher (.exe)</h3>
+              <p class="card-desc">Windows 10 / 11 (64-bit) · ETS 2 ve ATS otomatik klasör algılama</p>
+            </div>
+            <span class="badge badge-teal">v1.2.0</span>
+          </div>
+          <div class="mono-box" style="margin-bottom:12px;">SHA-256: 9c4e7a2b81f4d0e6c3a9...truckerstr-launcher-v120.exe</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-action="dl-file" data-type="win">Windows (.exe) İndir</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="copy-hash" data-type="win">SHA-256 Kopyala</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Android Uygulaması (.apk)</h3>
+              <p class="card-desc">Android 8.0+ · Canlı harita, 3D küre ve konvoy bildirimleri</p>
+            </div>
+            <span class="badge badge-green">v1.2.0</span>
+          </div>
+          <div class="mono-box" style="margin-bottom:12px;">SHA-256: 7f2d1b8e49c0a5d2e1b7...truckerstr-mobile-v120.apk</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-action="dl-file" data-type="apk">Android (.apk) İndir</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="copy-hash" data-type="apk">SHA-256 Kopyala</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:4px;">Yönetici — Doğrudan İndirme Bağlantıları</h3>
+        <p class="card-desc" style="margin-bottom:12px;">GitHub Releases üzerine `.exe` veya `.apk` yüklediğinde linklerini buraya kaydederek indirme butonlarını doğrudan bağlayabilirsin.</p>
+        <div class="grid-3">
+          <input type="url" id="urlWinInput" class="input" placeholder="https://github.com/.../TruckersTR-Launcher.exe" />
+          <input type="url" id="urlApkInput" class="input" placeholder="https://github.com/.../TruckersTR-MP.apk" />
+          <button type="button" class="btn btn-primary" data-action="save-dl-urls">Bağlantıları Kaydet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KURALLAR & DESTEK ==================== -->
+    <section id="page-rules" class="page-view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="font-size:18px;margin-bottom:12px;">Sunucu ve Trafik Kuralları</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;" id="rulesAccordion">
+            <div class="rule-item open">
+              <button type="button" class="rule-head" data-action="toggle-rule">
+                <span>1. Genel Sürüş ve Trafik Kuralları</span><span>▾</span>
+              </button>
+              <div class="rule-body">
+                Ters yönde sürüş, kasıtlı çarpma (ramming), yol kapatma (blocking) ve tehlikeli sollama yasaktır.
+                Şehir içi hız sınırı 60 km/s, otoyol simülasyon sınırı 110 km/s olarak uygulanır.
+              </div>
+            </div>
+            <div class="rule-item">
+              <button type="button" class="rule-head" data-action="toggle-rule">
+                <span>2. Konvoy ve VTC Düzeni</span><span>▾</span>
+              </button>
+              <div class="rule-body">
+                Konvoy liderinin belirlediği takip mesafesi (minimum 50 metre) korunmalıdır. Konvoy sırasında
+                kontrolsüz sollama yapmak ve telsiz kanalını meşgul etmek yasaktır.
+              </div>
+            </div>
+            <div class="rule-item">
+              <button type="button" class="rule-head" data-action="toggle-rule">
+                <span>3. Steam Doğrulama ve Hesap Güvenliği</span><span>▾</span>
+              </button>
+              <div class="rule-body">
+                Sunuculara giriş için Steam hesabında orijinal Euro Truck Simulator 2 veya American Truck Simulator
+                oyununun en az 2 saat oynanmış olması gerekir.
+              </div>
+            </div>
+            <div class="rule-item">
+              <button type="button" class="rule-head" data-action="toggle-rule">
+                <span>4. Mod ve Kayıt Düzenleme</span><span>▾</span>
+              </button>
+              <div class="rule-body">
+                Diğer oyuncuların FPS değerini düşüren aşırı ışıklandırma ve harita dışı parça kullanımı yasaktır.
+                Standart dorseler ve onaylı VTC boyamaları serbesttir.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="font-size:18px;margin-bottom:4px;">Destek ve Oyuncu Bildirimi</h2>
+          <p class="card-desc" style="margin-bottom:12px;">Kural ihlali, teknik destek veya VTC başvurusu oluştur.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <label class="field-label">Konu</label>
+              <select id="ticketType" class="select">
+                <option value="Kural İhlali Bildirimi">Kural İhlali Bildirimi</option>
+                <option value="VTC / Ekip Doğrulama">VTC / Ekip Doğrulama</option>
+                <option value="Launcher / Bağlantı Desteği">Launcher / Bağlantı Desteği</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Sürücü Adın veya ID</label>
+              <input type="text" id="ticketUser" class="input" placeholder="ör. Kaptan_TR (#1001)" />
+            </div>
+            <div>
+              <label class="field-label">Açıklama</label>
+              <textarea id="ticketMsg" class="textarea" rows="4" placeholder="Olay saati, sunucu adı ve detayları yaz..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="send-ticket">Talebi Gönder</button>
+          </div>
+          <div id="ticketHistory" style="margin-top:14px;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobil Alt Menü -->
+  <nav class="mobile-bar" aria-label="Mobil Menü">
+    <button type="button" class="active" data-page="home">Ana Sayfa</button>
+    <button type="button" data-page="map">Harita</button>
+    <button type="button" data-page="servers">Sunucular</button>
+    <button type="button" data-page="convoys">Konvoylar</button>
+    <button type="button" data-page="download">İndir</button>
+  </nav>
+
+  <!-- MODAL: Steam Doğrulama -->
+  <div class="modal-bg" id="modalSteam">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Steam OpenID &amp; Oyun Doğrulama</h3>
+          <p class="card-desc">ETS 2 / ATS kütüphaneni doğrulayıp sürücü profilini bağla</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="field-label">Sürücü Adı (Steam Nick)</label>
+          <input type="text" id="steamNickInput" class="input" value="Kaptan_TR" />
+        </div>
+        <div>
+          <label class="field-label">VTC / Ekip Etiketi</label>
+          <input type="text" id="steamVtcInput" class="input" value="TR" />
+        </div>
+        <div>
+          <label class="field-label">Steam64 ID (İsteğe Bağlı)</label>
+          <input type="text" id="steamIdInput" class="input" placeholder="76561198xxxxxxxxx" />
+        </div>
+        <div class="card" style="background:var(--bg);padding:10px;font-size:12px;color:var(--text-secondary);">
+          <div>• Euro Truck Simulator 2: <b style="color:var(--green);">Doğrulamaya Hazır</b></div>
+          <div>• American Truck Simulator: <b style="color:var(--green);">Doğrulamaya Hazır</b></div>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="confirm-steam">Steam Hesabını Doğrula ve Giriş Yap</button>
+        <button type="button" class="btn btn-danger" id="btnSteamLogout" style="display:none;" data-action="logout-steam">Oturumu Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Yeni Konvoy -->
+  <div class="modal-bg" id="modalConvoy">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">Yeni Topluluk Konvoyu Oluştur</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><label class="field-label">Konvoy Başlığı</label><input type="text" id="cTitleInput" class="input" placeholder="ör. Marmara - Viyana Gece Konvoyu" /></div>
+        <div><label class="field-label">Güzergah</label><input type="text" id="cRouteInput" class="input" placeholder="ör. İstanbul → Viyana → Berlin" /></div>
+        <div><label class="field-label">Tarih / Saat</label><input type="text" id="cTimeInput" class="input" placeholder="ör. Bu Akşam 21:30" /></div>
+        <div>
+          <label class="field-label">Sunucu</label>
+          <select id="cServerInput" class="select">
+            <option value="TR Simülasyon #1">TR Simülasyon #1</option>
+            <option value="Global Dünya Turu #1">Global Dünya Turu #1</option>
+            <option value="AI Trafik Sunucusu">AI Trafik Sunucusu</option>
+            <option value="ATS Amerika #1">ATS Amerika #1</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="save-convoy">Konvoyu Yayınla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Özel Rota Ekle -->
+  <div class="modal-bg" id="modalRoute">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">Haritaya Özel Rota Ekle</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><label class="field-label">Rota Adı</label><input type="text" id="rNameInput" class="input" placeholder="ör. Karadeniz - Avrupa Hattı" /></div>
+        <div><label class="field-label">Başlangıç</label><select id="rStartSel" class="select"></select></div>
+        <div><label class="field-label">Ara Durak</label><select id="rViaSel" class="select"></select></div>
+        <div><label class="field-label">Varış</label><select id="rEndSel" class="select"></select></div>
+        <button type="button" class="btn btn-primary" data-action="save-route">Rotayı Kaydet ve Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // PWA Service Worker & Install
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+  let pwaPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    pwaPrompt = e;
+  });
+  window.addEventListener("appinstalled", () => {
+    pwaPrompt = null;
+    const b = document.getElementById("btnPwaInstall");
+    if (b) b.style.display = "none";
+    toast("TruckersTR MP cihaza uygulama olarak kuruldu.");
+  });
+  if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+    const b = document.getElementById("btnPwaInstall");
+    if (b) b.style.display = "none";
+  }
+
+  const CITIES = [
+    { id: "istanbul", name: "İstanbul", lat: 41.0, lon: 29.0, major: true },
+    { id: "rize", name: "Rize", lat: 41.02, lon: 40.52 },
+    { id: "viyana", name: "Viyana", lat: 48.2, lon: 16.37 },
+    { id: "berlin", name: "Berlin", lat: 52.52, lon: 13.4 },
+    { id: "paris", name: "Paris", lat: 48.85, lon: 2.35 },
+    { id: "londra", name: "Londra", lat: 51.5, lon: -0.12, major: true },
+    { id: "madrid", name: "Madrid", lat: 40.42, lon: -3.7 },
+    { id: "moskova", name: "Moskova", lat: 55.75, lon: 37.62 },
+    { id: "newyork", name: "New York", lat: 40.71, lon: -74.0, major: true },
+    { id: "chicago", name: "Chicago", lat: 41.88, lon: -87.63 },
+    { id: "losangeles", name: "Los Angeles", lat: 34.05, lon: -118.24, major: true },
+    { id: "meksiko", name: "Meksiko", lat: 19.43, lon: -99.13 },
+    { id: "bogota", name: "Bogota", lat: 4.71, lon: -74.07 },
+    { id: "saopaulo", name: "São Paulo", lat: -23.55, lon: -46.63 },
+    { id: "buenosaires", name: "Buenos Aires", lat: -34.6, lon: -58.38 },
+    { id: "kahire", name: "Kahire", lat: 30.04, lon: 31.24 },
+    { id: "lagos", name: "Lagos", lat: 6.52, lon: 3.38 },
+    { id: "capetown", name: "Cape Town", lat: -33.92, lon: 18.42 },
+    { id: "dubai", name: "Dubai", lat: 25.2, lon: 55.27, major: true },
+    { id: "mumbai", name: "Mumbai", lat: 19.08, lon: 72.88 },
+    { id: "pekin", name: "Pekin", lat: 39.9, lon: 116.4, major: true },
+    { id: "tokyo", name: "Tokyo", lat: 35.68, lon: 139.69, major: true },
+    { id: "singapur", name: "Singapur", lat: 1.35, lon: 103.82 },
+    { id: "sidney", name: "Sidney", lat: -33.87, lon: 151.21, major: true }
+  ];
+  const CMAP = Object.fromEntries(CITIES.map(c => [c.id, c]));
+
+  const CONTINENTS = [
+    [[-168,65],[-150,70],[-125,70],[-95,68],[-78,62],[-65,54],[-56,47],[-70,41],[-81,25],[-90,21],[-84,10],[-98,16],[-108,24],[-118,33],[-124,42],[-135,57],[-152,60]],
+    [[-52,60],[-42,60],[-20,70],[-22,81],[-52,81],[-60,72]],
+    [[-79,9],[-68,11],[-50,1],[-35,-6],[-38,-18],[-48,-28],[-58,-38],[-68,-54],[-74,-48],[-72,-20],[-81,-5]],
+    [[-9,37],[-9,43],[-2,43],[-4,48],[4,52],[9,54],[5,61],[18,69],[32,70],[42,66],[52,60],[44,47],[38,44],[28,41],[24,38],[16,38],[12,44],[5,43],[0,39]],
+    [[-6,50],[2,51],[0,58],[-5,57]],
+    [[-17,15],[-6,36],[10,37],[32,31],[43,12],[51,11],[40,-5],[34,-26],[20,-35],[12,-18],[8,4],[-8,5]],
+    [[44,-25],[49,-13],[50,-18],[46,-25]],
+    [[27,41],[42,42],[52,60],[68,72],[105,76],[140,72],[172,66],[162,55],[141,52],[132,42],[122,38],[121,25],[109,20],[103,2],[98,16],[88,22],[77,8],[67,24],[56,26],[49,29],[36,36]],
+    [[130,31],[136,34],[141,38],[145,44],[140,42],[135,36]],
+    [[96,5],[105,-6],[115,-8],[125,-6],[117,2],[105,0]],
+    [[114,-22],[130,-12],[143,-11],[153,-26],[150,-37],[138,-35],[124,-33],[115,-34]],
+    [[167,-46],[174,-36],[178,-38],[171,-45]]
+  ];
+
+  const SERVERS = [
+    { id: "tr1", game: "ETS 2", name: "TR Simülasyon #1", desc: "İstanbul · Balkanlar · Avrupa | 110 km/s", cap: 4200, online: 3410, ping: 28, queue: 0, traffic: false },
+    { id: "global1", game: "DÜNYA TURU", name: "Global Dünya Turu #1", desc: "6 Kıta · 24 Şehir · Canlı Konvoy", cap: 8000, online: 6380, ping: 34, queue: 0, traffic: false },
+    { id: "ai1", game: "ETS 2 AI", name: "AI Trafik Sunucusu", desc: "Yoğun AI Araç Trafiği · Gerçekçi Sürüş", cap: 3500, online: 3120, ping: 36, queue: 14, traffic: true },
+    { id: "ats1", game: "ATS", name: "ATS Amerika #1", desc: "New York – Los Angeles | 80 mph", cap: 2500, online: 1910, ping: 47, queue: 0, traffic: false }
+  ];
+
+  const ROUTES = [
+    { name: "Büyük Dünya Turu", km: 42150, stops: ["istanbul","londra","newyork","losangeles","tokyo","sidney","dubai","istanbul"] },
+    { name: "İstanbul → Avrupa Ekspres", km: 5420, stops: ["istanbul","viyana","berlin","paris","londra","madrid"] },
+    { name: "İpek Yolu & Asya", km: 14800, stops: ["istanbul","rize","moskova","pekin","tokyo","singapur"] }
+  ];
+
+  const FLEET_PATHS = [
+    ["istanbul","berlin"], ["paris","madrid"], ["istanbul","rize"], ["newyork","chicago"],
+    ["chicago","losangeles"], ["pekin","tokyo"], ["dubai","mumbai"], ["singapur","sidney"],
+    ["kahire","capetown"], ["saopaulo","buenosaires"], ["viyana","paris"], ["moskova","pekin"]
+  ];
+
+  const DRIVERS = [
+    { id: 1001, name: "Kaptan_TR", vtc: "TR", truck: "Scania S730", cargo: "Dünya Turu Özel", speed: 92, ping: 31, isMain: true, fromId: "istanbul", toId: "londra", t: 0.35, lon: 29, lat: 41 },
+    { id: 1002, name: "AnadoluExpress", vtc: "ANADOLU", truck: "Volvo FH16", cargo: "Otomotiv Parçası", speed: 88, ping: 29 },
+    { id: 1003, name: "KaradenizTrans", vtc: "KARADENİZ", truck: "Mercedes Actros", cargo: "Çay & Gıda", speed: 90, ping: 33 },
+    { id: 1004, name: "RizeLojistik53", vtc: "VTC-53", truck: "Scania R580", cargo: "Elektronik", speed: 86, ping: 35 },
+    { id: 1005, name: "Kartal34", vtc: "KARTAL", truck: "DAF XG+", cargo: "Konteyner", speed: 95, ping: 26 },
+    { id: 1006, name: "AtalarVTC", vtc: "ATALAR", truck: "Scania S730", cargo: "Özel Kargo", speed: 91, ping: 30 },
+    { id: 1007, name: "Bozkurt_VTC", vtc: "BOZKURT", truck: "MAN TGX", cargo: "İnşaat Makinesi", speed: 84, ping: 38 },
+    { id: 1008, name: "PacificHaul", vtc: "USA-TR", truck: "Peterbilt 389", cargo: "Yakıt Tankeri", speed: 98, ping: 48 },
+    { id: 1009, name: "TokyoDriftTR", vtc: "ASYA", truck: "Volvo VNL", cargo: "Teknoloji", speed: 89, ping: 54 },
+    { id: 1010, name: "DubaiExpress", vtc: "GULF", truck: "Scania S730", cargo: "Tıbbi Malzeme", speed: 93, ping: 42 },
+    { id: 1011, name: "EgeKargo35", vtc: "EGE", truck: "Renault T", cargo: "Soğuk Zincir", speed: 85, ping: 32 },
+    { id: 1012, name: "BalkanTır", vtc: "BALKAN", truck: "MAN TGX", cargo: "Makine Parçası", speed: 87, ping: 34 }
+  ];
+
+  DRIVERS.forEach((d, idx) => {
+    if (d.isMain) return;
+    const p = FLEET_PATHS[(idx - 1) % FLEET_PATHS.length];
+    d.fromId = p[0];
+    d.toId = p[1];
+    d.t = (idx * 0.17) % 1;
+    d.dir = idx % 2 === 0 ? 1 : -1;
+    d.lon = CMAP[d.fromId].lon;
+    d.lat = CMAP[d.fromId].lat;
+  });
+
+  const state = {
+    page: "home",
+    mapView: "2d",
+    routeIdx: 0,
+    running: true,
+    speedMult: 1,
+    progress: 0.38,
+    follow: false,
+    selectedId: 1001,
+    cam: { x: 0, y: 0, zoom: 1.08, dragging: false, lastX: 0, lastY: 0 },
+    globe: { rotLon: -28, rotLat: 20, zoom: 1 },
+    user: JSON.parse(localStorage.getItem("ttr_steam_user") || "null"),
+    dlUrls: JSON.parse(localStorage.getItem("ttr_dl_links") || '{"win":"","apk":""}'),
+    tickets: JSON.parse(localStorage.getItem("ttr_tickets") || "[]"),
+    convoys: [
+      { id: 1, title: "Büyük 6 Kıta Dünya Turu", route: "İstanbul → Londra → New York → Tokyo → Sidney", time: "Canlı · Şu An Yolda", server: "Global Dünya Turu #1", count: 1420, joined: true, routeIdx: 0 },
+      { id: 2, title: "İstanbul → Avrupa Gece Seferi", route: "İstanbul → Viyana → Berlin → Paris → Londra", time: "Bu Akşam 21:30", server: "TR Simülasyon #1", count: 386, joined: false, routeIdx: 1 },
+      { id: 3, title: "İpek Yolu & Asya Konvoyu", route: "İstanbul → Rize → Moskova → Pekin → Tokyo", time: "Cumartesi 22:00", server: "AI Trafik Sunucusu", count: 245, joined: false, routeIdx: 2 }
+    ]
+  };
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function interp(c1, c2, t) {
+    let dLon = c2.lon - c1.lon;
+    if (dLon > 180) dLon -= 360;
+    if (dLon < -180) dLon += 360;
+    let lon = c1.lon + dLon * t;
+    if (lon > 180) lon -= 360;
+    if (lon < -180) lon += 360;
+    const lat = c1.lat + (c2.lat - c1.lat) * t + Math.sin(t * Math.PI) * 3.2;
+    return { lon, lat };
+  }
+
+  function getTourPos() {
+    const r = ROUTES[state.routeIdx];
+    const segs = Math.max(1, r.stops.length - 1);
+    const scaled = (state.progress % 1) * segs;
+    const idx = Math.min(segs - 1, Math.floor(scaled));
+    const lt = scaled - idx;
+    const from = CMAP[r.stops[idx]], to = CMAP[r.stops[idx + 1]];
+    const p = interp(from, to, lt);
+    const n = interp(from, to, Math.min(1, lt + 0.02));
+    return { lon: p.lon, lat: p.lat, nLon: n.lon, nLat: n.lat, from, to, segIdx: idx };
+  }
+
+  function switchPage(page) {
+    state.page = page;
+    document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+    const target = document.getElementById("page-" + page);
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".nav-link[data-page], .mobile-bar button[data-page]").forEach(b => {
+      b.classList.toggle("active", b.dataset.page === page);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (page === "map") resizeCanvas();
+    if (page === "servers") renderServerPlayers();
+  }
+
+  function renderServerCards(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = SERVERS.map(s => {
+      const pct = Math.min(100, Math.round((s.online / s.cap) * 100));
+      return `
+        <div class="card" style="${s.traffic ? "border-color:#6B4B12;" : ""}">
+          <div class="card-header">
+            <div>
+              <span class="badge ${s.traffic ? "badge-amber" : "badge-teal"}" style="margin-bottom:6px;">${s.game}</span>
+              <h3 class="card-title">${s.name}</h3>
+              <p class="card-desc">${s.desc}</p>
+            </div>
+            <span class="badge badge-green">${s.ping} ms</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <span><b>${s.online.toLocaleString("tr-TR")}</b> / ${s.cap.toLocaleString("tr-TR")} Sürücü</span>
+            <span style="color:var(--muted);">%${pct}${s.queue ? ` · Sıra: ${s.queue}` : ""}</span>
+          </div>
+          <div class="bar-track" style="margin-bottom:12px;">
+            <div class="bar-fill ${s.traffic ? "amber" : ""}" style="width:${pct}%"></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-page="map">Haritada İzle</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-page="download">Launcher ile Bağlan</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderConvoys(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = state.convoys.map(c => `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:8px;">
+            <span class="badge badge-teal">${c.server}</span>
+            <span class="badge badge-amber">${c.count.toLocaleString("tr-TR")} Tır</span>
+          </div>
+          <h3 class="card-title">${c.title}</h3>
+          <p class="card-desc">${c.route}</p>
+          <p class="card-desc" style="margin-top:6px;">Saat: <b style="color:var(--text);">${c.time}</b></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn ${c.joined ? "btn-amber" : "btn-primary"} btn-sm" style="flex:1;" data-action="join-convoy" data-id="${c.id}">
+            ${c.joined ? "Katıldın" : "Konvoya Katıl"}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="convoy-map" data-ridx="${c.routeIdx ?? 0}">Harita</button>
+        </div>
+      </div>`).join("");
+  }
+
+  function renderMapDrivers() {
+    const q = (document.getElementById("mapDriverSearch").value || "").trim().toLowerCase();
+    const el = document.getElementById("mapDriverList");
+    const list = DRIVERS.filter(d => {
+      if (!q) return true;
+      const leg = `${CMAP[d.fromId].name} ${CMAP[d.toId].name}`.toLowerCase();
+      return d.name.toLowerCase().includes(q) || d.vtc.toLowerCase().includes(q) || leg.includes(q);
+    });
+    el.innerHTML = list.map(d => `
+      <button type="button" class="driver-row ${d.id === state.selectedId ? "selected" : ""}" data-action="pick-driver" data-id="${d.id}">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;">[${d.vtc}] ${d.name} ${d.isMain ? "★" : ""}</div>
+          <div style="font-size:11px;color:var(--muted);">${CMAP[d.fromId].name} → ${CMAP[d.toId].name}</div>
+        </div>
+        <span class="badge ${d.isMain ? "badge-amber" : "badge-teal"}">${d.speed} km/s</span>
+      </button>`).join("");
+  }
+
+  function renderSelectedDriver() {
+    const d = DRIVERS.find(x => x.id === state.selectedId) || DRIVERS[0];
+    document.getElementById("selDriverName").textContent = `[${d.vtc}] ${d.name}`;
+    document.getElementById("selDriverTruck").textContent = `${d.truck} · ID #${d.id}`;
+    document.getElementById("selDriverSpeed").textContent = `${d.speed} km/s`;
+    document.getElementById("selDriverLeg").textContent = `${CMAP[d.fromId].name} → ${CMAP[d.toId].name}`;
+    document.getElementById("selDriverCargo").textContent = `${d.cargo} · ${d.ping} ms`;
+  }
+
+  function renderServerPlayers() {
+    const q = (document.getElementById("serverPlayerFilter").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("serverPlayersTbody");
+    const list = DRIVERS.filter(d => {
+      if (!q) return true;
+      const leg = `${CMAP[d.fromId].name} ${CMAP[d.toId].name}`.toLowerCase();
+      return d.name.toLowerCase().includes(q) || d.vtc.toLowerCase().includes(q) || leg.includes(q);
+    });
+    tbody.innerHTML = list.map(d => `
+      <tr>
+        <td><b>#${d.id}</b></td>
+        <td><b>${d.name}</b> <span class="badge badge-teal" style="margin-left:4px;">${d.vtc}</span></td>
+        <td>${d.truck}</td>
+        <td>${CMAP[d.fromId].name} → ${CMAP[d.toId].name}</td>
+        <td>${d.speed} km/s · <span style="color:var(--muted);">${d.ping} ms</span></td>
+        <td><button type="button" class="btn btn-ghost btn-sm" data-action="locate-driver" data-id="${d.id}">Odakla</button></td>
+      </tr>`).join("");
+  }
+
+  function renderTickets() {
+    const box = document.getElementById("ticketHistory");
+    if (!state.tickets.length) { box.innerHTML = ""; return; }
+    box.innerHTML = `<div style="font-size:11.5px;color:var(--muted);font-weight:700;">Son Destek Taleplerin</div>` +
+      state.tickets.slice(0, 3).map(t => `
+        <div class="mono-box" style="display:flex;justify-content:space-between;gap:8px;">
+          <span><b>${t.type}</b> — ${t.msg.slice(0, 48)}</span>
+          <span style="color:var(--green);">Alındı</span>
+        </div>`).join("");
+  }
+
+  function updateAuthUI() {
+    const btn = document.getElementById("btnSteamAuth");
+    const dlBadge = document.getElementById("dlVerifyStatus");
+    const logoutBtn = document.getElementById("btnSteamLogout");
+    if (state.user) {
+      btn.textContent = `[${state.user.vtc}] ${state.user.name}`;
+      dlBadge.textContent = `Steam Onaylı: ${state.user.name} (ETS 2 & ATS)`;
+      dlBadge.className = "badge badge-green";
+      logoutBtn.style.display = "inline-flex";
+      DRIVERS[0].name = state.user.name;
+      DRIVERS[0].vtc = state.user.vtc;
+    } else {
+      btn.textContent = "Steam Giriş";
+      dlBadge.textContent = "Steam Durumu: Doğrulanmadı";
+      dlBadge.className = "badge badge-teal";
+      logoutBtn.style.display = "none";
+    }
+    renderMapDrivers();
+    renderSelectedDriver();
+  }
+
+  function updateRouteUI() {
+    const r = ROUTES[state.routeIdx];
+    document.getElementById("activeRouteChain").textContent = r.stops.map(id => CMAP[id].name).join(" → ");
+    document.getElementById("activeRouteKm").textContent = `${r.km.toLocaleString("tr-TR")} km`;
+    document.getElementById("btnTourPlay").textContent = state.running ? "⏸ Duraklat" : "▶ Başlat";
+    const fb = document.getElementById("btnTourFollow");
+    fb.className = state.follow ? "btn btn-amber btn-sm" : "btn btn-sm";
+    fb.textContent = state.follow ? "◎ Takip Açık" : "◎ Kamerayı Kilitle";
+  }
+
+  // Canvas Engine (2D & 3D)
+  const canvas = document.getElementById("liveMapCanvas");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(rect.width * dpr);
+    canvas.height = Math.floor(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function to2D(lon, lat) {
+    const w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
+    const s = Math.min(w / 360, h / 170) * state.cam.zoom;
+    return { x: w / 2 + lon * s + state.cam.x, y: h / 2 - (lat - 10) * s + state.cam.y };
+  }
+
+  function center2D(lon, lat) {
+    const w = canvas.clientWidth || 800, h = canvas.clientHeight || 500;
+    const s = Math.min(w / 360, h / 170) * state.cam.zoom;
+    state.cam.x = -lon * s;
+    state.cam.y = (lat - 10) * s;
+  }
+
+  function to3D(lon, lat, R, cx, cy, alt) {
+    const rad = Math.PI / 180;
+    const phi = lat * rad, lam = (lon + state.globe.rotLon) * rad, tilt = state.globe.rotLat * rad;
+    const r = R * (1 + (alt || 0));
+    const x0 = r * Math.cos(phi) * Math.sin(lam);
+    const y0 = r * Math.sin(phi);
+    const z0 = r * Math.cos(phi) * Math.cos(lam);
+    const y1 = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+    const z1 = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+    return { x: cx + x0, y: cy - y1, visible: z1 > -R * 0.04 };
+  }
+
+  function drawLine2D(c1, c2, color, width, dashed, offset) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    if (dashed) { ctx.setLineDash([7, 5]); ctx.lineDashOffset = offset; }
+    ctx.beginPath();
+    let prevLon = null;
+    for (let i = 0; i <= 24; i++) {
+      const pt = interp(c1, c2, i / 24);
+      const sp = to2D(pt.lon, pt.lat);
+      if (i === 0 || (prevLon !== null && Math.abs(pt.lon - prevLon) > 120)) ctx.moveTo(sp.x, sp.y);
+      else ctx.lineTo(sp.x, sp.y);
+      prevLon = pt.lon;
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderMap2D(now, tour) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (state.follow) center2D(tour.lon, tour.lat);
+
+    ctx.fillStyle = "#071018";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "#12202E";
+    ctx.lineWidth = 1;
+    for (let lon = -180; lon <= 180; lon += 30) {
+      const a = to2D(lon, 82), b = to2D(lon, -65);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (let lat = -60; lat <= 75; lat += 25) {
+      const a = to2D(-180, lat), b = to2D(180, lat);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    CONTINENTS.forEach(poly => {
+      ctx.fillStyle = "#132230";
+      ctx.strokeStyle = "#243B52";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      poly.forEach((pt, i) => {
+        const sp = to2D(pt[0], pt[1]);
+        if (i === 0) ctx.moveTo(sp.x, sp.y); else ctx.lineTo(sp.x, sp.y);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    FLEET_PATHS.forEach(p => drawLine2D(CMAP[p[0]], CMAP[p[1]], "#193549", 1.1, false, 0));
+
+    const r = ROUTES[state.routeIdx];
+    for (let i = 0; i < r.stops.length - 1; i++) {
+      const a = CMAP[r.stops[i]], b = CMAP[r.stops[i + 1]];
+      drawLine2D(a, b, i < tour.segIdx ? "#F59E0B" : "#14B8A6", 2.2, true, -(now * 0.028));
+    }
+
+    CITIES.forEach(c => {
+      const sp = to2D(c.lon, c.lat);
+      const inR = r.stops.includes(c.id);
+      ctx.fillStyle = inR ? "#14B8A6" : "#64748B";
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, inR ? 3.8 : 2.3, 0, Math.PI * 2); ctx.fill();
+      if (inR || c.major || state.cam.zoom >= 1.7) {
+        ctx.fillStyle = inR ? "#E2E8F0" : "#94A3B8";
+        ctx.font = inR ? "700 10.5px sans-serif" : "600 9.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(c.name, sp.x, sp.y + 13);
+      }
+    });
+
+    DRIVERS.forEach((d, idx) => {
+      if (d.isMain) return;
+      const sp = to2D(d.lon, d.lat);
+      const sel = d.id === state.selectedId;
+      ctx.fillStyle = sel ? "#F59E0B" : "#38BDF8";
+      ctx.fillRect(sp.x - 4.5, sp.y - 2.5, 9, 5);
+      if (sel || idx < 3 || state.cam.zoom >= 1.9) {
+        ctx.font = "700 9.5px sans-serif";
+        const tw = ctx.measureText(d.name).width + 8;
+        ctx.fillStyle = "#0B1117";
+        ctx.fillRect(sp.x - tw / 2, sp.y - 18, tw, 13);
+        ctx.fillStyle = sel ? "#FBBF24" : "#CBD5E1";
+        ctx.textAlign = "center";
+        ctx.fillText(d.name, sp.x, sp.y - 8.5);
+      }
+    });
+
+    const tp = to2D(tour.lon, tour.lat), tn = to2D(tour.nLon, tour.nLat);
+    const ang = Math.atan2(tn.y - tp.y, tn.x - tp.x);
+    ctx.save();
+    ctx.translate(tp.x, tp.y);
+    ctx.strokeStyle = "#F59E0B";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, 0, 9 + Math.sin(now * 0.006) * 3, 0, Math.PI * 2); ctx.stroke();
+    ctx.rotate(ang);
+    ctx.fillStyle = "#F59E0B"; ctx.fillRect(-9, -4, 13, 8);
+    ctx.fillStyle = "#14B8A6"; ctx.fillRect(4, -4, 5, 8);
+    ctx.restore();
+
+    const lbl = `[${DRIVERS[0].vtc}] ${DRIVERS[0].name}`;
+    ctx.font = "700 10px sans-serif";
+    const lw = ctx.measureText(lbl).width + 12;
+    ctx.fillStyle = "#0B1117"; ctx.fillRect(tp.x - lw / 2, tp.y - 26, lw, 16);
+    ctx.strokeStyle = "#14B8A6"; ctx.strokeRect(tp.x - lw / 2, tp.y - 26, lw, 16);
+    ctx.fillStyle = "#F8FAFC"; ctx.textAlign = "center"; ctx.fillText(lbl, tp.x, tp.y - 14.5);
+  }
+
+  function renderMap3D(dt, now, tour) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (state.follow) { state.globe.rotLon = -tour.lon; state.globe.rotLat = tour.lat * 0.65; }
+    else if (!state.cam.dragging) state.globe.rotLon = (state.globe.rotLon - dt * 10) % 360;
+
+    ctx.fillStyle = "#071018";
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.37 * state.globe.zoom;
+    ctx.fillStyle = "#0C1A26";
+    ctx.strokeStyle = "#14B8A6";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    CONTINENTS.forEach(poly => {
+      const pts = poly.map(pt => to3D(pt[0], pt[1], R, cx, cy, 0.004));
+      if (pts.filter(p => p.visible).length < 3) return;
+      ctx.fillStyle = "#162A3B";
+      ctx.strokeStyle = "#2A4661";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      let started = false;
+      pts.forEach(p => { if (p.visible) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); } });
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+
+    const r = ROUTES[state.routeIdx];
+    for (let i = 0; i < r.stops.length - 1; i++) {
+      const a = CMAP[r.stops[i]], b = CMAP[r.stops[i + 1]];
+      ctx.strokeStyle = i < tour.segIdx ? "#F59E0B" : "#14B8A6";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      let draw = false;
+      for (let s = 0; s <= 26; s++) {
+        const t = s / 26, pt = interp(a, b, t), p = to3D(pt.lon, pt.lat, R, cx, cy, Math.sin(t * Math.PI) * 0.08);
+        if (p.visible) { if (!draw) { ctx.moveTo(p.x, p.y); draw = true; } else ctx.lineTo(p.x, p.y); } else draw = false;
+      }
+      ctx.stroke();
+    }
+
+    CITIES.forEach(c => {
+      const p = to3D(c.lon, c.lat, R, cx, cy, 0.01);
+      if (!p.visible) return;
+      const inR = r.stops.includes(c.id);
+      ctx.fillStyle = inR ? "#14B8A6" : "#38BDF8";
+      ctx.beginPath(); ctx.arc(p.x, p.y, inR ? 3.8 : 2.2, 0, Math.PI * 2); ctx.fill();
+      if (inR || c.major) { ctx.fillStyle = "#F8FAFC"; ctx.font = "700 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText(c.name, p.x, p.y - 7); }
+    });
+
+    const tp = to3D(tour.lon, tour.lat, R, cx, cy, 0.05);
+    if (tp.visible) {
+      ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(tp.x, tp.y, 9 + Math.sin(now * 0.008) * 3, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#F59E0B"; ctx.beginPath(); ctx.arc(tp.x, tp.y, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Canvas Drag & Zoom
+  function ptrPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return { x, y };
+  }
+  canvas.addEventListener("mousedown", e => { const p = ptrPos(e); state.cam.dragging = true; state.cam.lastX = p.x; state.cam.lastY = p.y; });
+  window.addEventListener("mousemove", e => {
+    if (!state.cam.dragging) return;
+    const p = ptrPos(e), dx = p.x - state.cam.lastX, dy = p.y - state.cam.lastY;
+    state.follow = false; updateRouteUI();
+    if (state.mapView === "2d") { state.cam.x += dx; state.cam.y += dy; }
+    else { state.globe.rotLon += dx * 0.45; state.globe.rotLat = Math.max(-65, Math.min(65, state.globe.rotLat + dy * 0.35)); }
+    state.cam.lastX = p.x; state.cam.lastY = p.y;
+  });
+  window.addEventListener("mouseup", () => { state.cam.dragging = false; });
+  canvas.addEventListener("touchstart", e => { const p = ptrPos(e); state.cam.dragging = true; state.cam.lastX = p.x; state.cam.lastY = p.y; }, { passive: true });
+  canvas.addEventListener("touchmove", e => {
+    if (!state.cam.dragging) return;
+    const p = ptrPos(e), dx = p.x - state.cam.lastX, dy = p.y - state.cam.lastY;
+    state.follow = false; updateRouteUI();
+    if (state.mapView === "2d") { state.cam.x += dx; state.cam.y += dy; }
+    else { state.globe.rotLon += dx * 0.5; state.globe.rotLat = Math.max(-65, Math.min(65, state.globe.rotLat + dy * 0.35)); }
+    state.cam.lastX = p.x; state.cam.lastY = p.y;
+  }, { passive: true });
+  window.addEventListener("touchend", () => { state.cam.dragging = false; });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    const f = e.deltaY < 0 ? 1.12 : 0.89;
+    if (state.mapView === "2d") state.cam.zoom = Math.max(0.85, Math.min(5, state.cam.zoom * f));
+    else state.globe.zoom = Math.max(0.75, Math.min(1.65, state.globe.zoom * f));
+  }, { passive: false });
+
+  function openModal(id) {
+    closeModals();
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  }
+  function closeModals() {
+    document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
+  }
+
+  function fillRouteSelects() {
+    const opts = CITIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    document.getElementById("rStartSel").innerHTML = opts;
+    document.getElementById("rViaSel").innerHTML = `<option value="">Ara durak yok</option>` + opts;
+    document.getElementById("rEndSel").innerHTML = opts;
+    document.getElementById("rStartSel").value = "istanbul";
+    document.getElementById("rViaSel").value = "viyana";
+    document.getElementById("rEndSel").value = "londra";
+  }
+
+  // Event Delegation
+  document.addEventListener("click", async e => {
+    if (e.target.classList.contains("modal-bg")) { closeModals(); return; }
+
+    const pBtn = e.target.closest("[data-page]");
+    if (pBtn) { switchPage(pBtn.dataset.page); return; }
+
+    const aBtn = e.target.closest("[data-action]");
+    if (!aBtn) return;
+    const act = aBtn.dataset.action;
+
+    if (act === "close-modals") { closeModals(); return; }
+    if (act === "open-steam-modal") { openModal("modalSteam"); return; }
+    if (act === "open-convoy-modal") { openModal("modalConvoy"); return; }
+    if (act === "open-route-modal") { fillRouteSelects(); openModal("modalRoute"); return; }
+
+    if (act === "install-pwa") {
+      if (pwaPrompt) {
+        pwaPrompt.prompt();
+        await pwaPrompt.userChoice;
+        pwaPrompt = null;
+      } else {
+        toast("Tarayıcı menüsünden 'Uygulamayı Yükle' veya 'Ana Ekrana Ekle' seçebilirsin.");
+      }
+      return;
+    }
+
+    if (act === "confirm-steam") {
+      const nick = (document.getElementById("steamNickInput").value || "Kaptan_TR").trim();
+      const vtc = (document.getElementById("steamVtcInput").value || "TR").trim();
+      state.user = { name: nick, vtc };
+      localStorage.setItem("ttr_steam_user", JSON.stringify(state.user));
+      updateAuthUI();
+      closeModals();
+      toast(`Steam doğrulandı: [${vtc}] ${nick}`);
+      return;
+    }
+
+    if (act === "logout-steam") {
+      state.user = null;
+      localStorage.removeItem("ttr_steam_user");
+      updateAuthUI();
+      closeModals();
+      toast("Oturum kapatıldı.");
+      return;
+    }
+
+    if (act === "map-view") {
+      state.mapView = aBtn.dataset.val;
+      document.querySelectorAll('[data-action="map-view"]').forEach(b => b.classList.toggle("active", b === aBtn));
+      return;
+    }
+
+    if (act === "map-region") {
+      const reg = aBtn.dataset.val;
+      state.follow = false;
+      document.querySelectorAll('[data-action="map-region"]').forEach(b => b.classList.toggle("active", b === aBtn));
+      if (reg === "world") { state.cam.zoom = 1.08; state.cam.x = 0; state.cam.y = 0; }
+      else if (reg === "ets2") { state.cam.zoom = 2.8; center2D(20, 46); }
+      else if (reg === "ats") { state.cam.zoom = 2.5; center2D(-98, 38); }
+      updateRouteUI();
+      return;
+    }
+
+    if (act === "map-speed") {
+      state.speedMult = Number(aBtn.dataset.val) || 1;
+      document.querySelectorAll('[data-action="map-speed"]').forEach(b => b.classList.toggle("active", b === aBtn));
+      return;
+    }
+
+    if (act === "zoom-in") {
+      if (state.mapView === "2d") state.cam.zoom = Math.min(5, state.cam.zoom * 1.25);
+      else state.globe.zoom = Math.min(1.65, state.globe.zoom * 1.15);
+      return;
+    }
+    if (act === "zoom-out") {
+      if (state.mapView === "2d") state.cam.zoom = Math.max(0.85, state.cam.zoom * 0.8);
+      else state.globe.zoom = Math.max(0.75, state.globe.zoom * 0.87);
+      return;
+    }
+    if (act === "zoom-reset") {
+      state.follow = false;
+      state.cam = { x: 0, y: 0, zoom: 1.08, dragging: false, lastX: 0, lastY: 0 };
+      state.globe = { rotLon: -28, rotLat: 20, zoom: 1 };
+      updateRouteUI();
+      return;
+    }
+
+    if (act === "toggle-tour") { state.running = !state.running; updateRouteUI(); return; }
+    if (act === "toggle-follow") { state.follow = !state.follow; if (state.follow && state.cam.zoom < 1.8) state.cam.zoom = 1.9; updateRouteUI(); return; }
+    if (act === "cycle-route") { state.routeIdx = (state.routeIdx + 1) % ROUTES.length; state.progress = 0; state.running = true; updateRouteUI(); return; }
+
+    if (act === "pick-driver") {
+      state.selectedId = Number(aBtn.dataset.id);
+      renderMapDrivers();
+      renderSelectedDriver();
+      return;
+    }
+
+    if (act === "focus-driver" || act === "locate-driver") {
+      if (act === "locate-driver") state.selectedId = Number(aBtn.dataset.id);
+      const d = DRIVERS.find(x => x.id === state.selectedId) || DRIVERS[0];
+      switchPage("map");
+      state.mapView = "2d";
+      state.cam.zoom = 2.2;
+      center2D(d.lon, d.lat);
+      renderMapDrivers();
+      renderSelectedDriver();
+      return;
+    }
+
+    if (act === "join-convoy") {
+      const c = state.convoys.find(x => x.id === Number(aBtn.dataset.id));
+      if (!c) return;
+      c.joined = !c.joined;
+      c.count += c.joined ? 1 : -1;
+      renderConvoys("homeConvoysGrid");
+      renderConvoys("fullConvoysGrid");
+      toast(c.joined ? "Konvoya katıldın." : "Konvoydan ayrıldın.");
+      return;
+    }
+
+    if (act === "convoy-map") {
+      state.routeIdx = Number(aBtn.dataset.ridx) % ROUTES.length;
+      state.progress = 0;
+      state.running = true;
+      updateRouteUI();
+      switchPage("map");
+      return;
+    }
+
+    if (act === "save-convoy") {
+      const title = document.getElementById("cTitleInput").value.trim();
+      const route = document.getElementById("cRouteInput").value.trim();
+      const time = document.getElementById("cTimeInput").value.trim() || "Bu Akşam 21:30";
+      const server = document.getElementById("cServerInput").value;
+      if (!title || !route) { toast("Başlık ve güzergah zorunlu."); return; }
+      state.convoys.unshift({ id: Date.now(), title, route, time, server, count: 1, joined: true, routeIdx: 0 });
+      document.getElementById("cTitleInput").value = "";
+      document.getElementById("cRouteInput").value = "";
+      document.getElementById("cTimeInput").value = "";
+      closeModals();
+      renderConvoys("homeConvoysGrid");
+      renderConvoys("fullConvoysGrid");
+      toast("Yeni konvoy yayınlandı.");
+      return;
+    }
+
+    if (act === "save-route") {
+      const name = document.getElementById("rNameInput").value.trim();
+      const s = document.getElementById("rStartSel").value;
+      const v = document.getElementById("rViaSel").value;
+      const en = document.getElementById("rEndSel").value;
+      const stops = [s];
+      if (v && v !== s) stops.push(v);
+      if (en && en !== stops[stops.length - 1]) stops.push(en);
+      if (stops.length < 2) { toast("En az 2 farklı şehir seç."); return; }
+      ROUTES.unshift({ name: name || `${CMAP[s].name} → ${CMAP[en].name}`, km: stops.length * 2450, stops });
+      state.routeIdx = 0;
+      state.progress = 0;
+      state.running = true;
+      document.getElementById("rNameInput").value = "";
+      closeModals();
+      updateRouteUI();
+      toast("Özel rota aktif edildi.");
+      return;
+    }
+
+    if (act === "dl-file") {
+      const url = aBtn.dataset.type === "win" ? state.dlUrls.win : state.dlUrls.apk;
+      if (url && url.startsWith("http")) window.open(url, "_blank");
+      else toast("İndirme bağlantısını alttaki Yönetici kutusuna girip kaydedebilirsin.");
+      return;
+    }
+
+    if (act === "copy-hash") {
+      const h = aBtn.dataset.type === "win" ? "9c4e7a2b81f4d0e6c3a9-truckerstr-launcher-v120" : "7f2d1b8e49c0a5d2e1b7-truckerstr-mobile-v120";
+      if (navigator.clipboard) navigator.clipboard.writeText(h).then(() => toast("SHA-256 doğrulama kodu kopyalandı."));
+      return;
+    }
+
+    if (act === "save-dl-urls") {
+      state.dlUrls.win = document.getElementById("urlWinInput").value.trim();
+      state.dlUrls.apk = document.getElementById("urlApkInput").value.trim();
+      localStorage.setItem("ttr_dl_links", JSON.stringify(state.dlUrls));
+      toast("İndirme bağlantıları kaydedildi.");
+      return;
+    }
+
+    if (act === "toggle-rule") {
+      aBtn.closest(".rule-item").classList.toggle("open");
+      return;
+    }
+
+    if (act === "send-ticket") {
+      const type = document.getElementById("ticketType").value;
+      const user = document.getElementById("ticketUser").value.trim() || "Misafir";
+      const msg = document.getElementById("ticketMsg").value.trim();
+      if (!msg) { toast("Lütfen açıklama yaz."); return; }
+      state.tickets.unshift({ type, user, msg });
+      localStorage.setItem("ttr_tickets", JSON.stringify(state.tickets));
+      document.getElementById("ticketMsg").value = "";
+      renderTickets();
+      toast("Destek talebin kaydedildi.");
+      return;
+    }
+  });
+
+  document.getElementById("mapDriverSearch").addEventListener("input", renderMapDrivers);
+  document.getElementById("serverPlayerFilter").addEventListener("input", renderServerPlayers);
+  window.addEventListener("resize", () => { if (state.page === "map") resizeCanvas(); });
+
+  // Animation Loop
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    if (state.running) state.progress = (state.progress + dt * 0.004 * state.speedMult) % 1;
+
+    const tour = getTourPos();
+    DRIVERS[0].lon = tour.lon;
+    DRIVERS[0].lat = tour.lat;
+    DRIVERS[0].fromId = tour.from.id;
+    DRIVERS[0].toId = tour.to.id;
+
+    DRIVERS.forEach((d, idx) => {
+      if (d.isMain) return;
+      d.t += dt * (0.014 + (idx % 4) * 0.005) * d.dir;
+      if (d.t >= 1) { d.t = 1; d.dir = -1; }
+      if (d.t <= 0) { d.t = 0; d.dir = 1; }
+      const pt = interp(CMAP[d.fromId], CMAP[d.toId], d.t);
+      d.lon = pt.lon;
+      d.lat = pt.lat;
+    });
+
+    const pct = Math.round(state.progress * 100);
+    const stageStr = `${tour.from.name} → ${tour.to.name}`;
+    document.getElementById("heroTourLeg").textContent = stageStr;
+    document.getElementById("mapStageLabel").textContent = stageStr;
+    document.getElementById("mapPctLabel").textContent = `%${pct}`;
+    document.getElementById("mapRouteBar").style.width = `${pct}%`;
+
+    if (state.page === "map") {
+      if (state.mapView === "2d") renderMap2D(now, tour);
+      else renderMap3D(dt, now, tour);
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  // Live Server Ticker
+  setInterval(() => {
+    let total = 0;
+    SERVERS.forEach(s => {
+      s.online = Math.max(800, Math.min(s.cap, s.online + Math.floor(Math.random() * 19) - 9));
+      total += s.online;
+    });
+    document.getElementById("heroOnlineTotal").textContent = total.toLocaleString("tr-TR");
+    document.getElementById("heroConvoyTotal").textContent = `${(state.convoys[0].count + Math.floor(Math.random() * 9) - 4).toLocaleString("tr-TR")} Tır`;
+    renderServerCards("homeServersGrid");
+    renderServerCards("fullServersGrid");
+    renderSelectedDriver();
+  }, 2500);
+
+  // Init
+  document.getElementById("urlWinInput").value = state.dlUrls.win || "";
+  document.getElementById("urlApkInput").value = state.dlUrls.apk || "";
+  updateAuthUI();
+  updateRouteUI();
+  renderServerCards("homeServersGrid");
+  renderServerCards("fullServersGrid");
+  renderConvoys("homeConvoysGrid");
+  renderConvoys("fullConvoysGrid");
+  renderServerPlayers();
+  renderTickets();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
